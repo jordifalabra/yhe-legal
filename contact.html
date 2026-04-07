@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Request a Free Inspection – Your Home Expert</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0f1e35;
+      --gold: #c9a84c;
+      --light: #f7f5f0;
+      --text: #2c2c2c;
+      --red: #c0392b;
+      --green: #27ae60;
+    }
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      background: var(--light);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+    header {
+      background: var(--navy);
+      padding: 24px 40px;
+    }
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      color: #fff;
+      font-size: 1.4rem;
+    }
+    .logo-text span { color: var(--gold); }
+
+    .hero {
+      background: var(--navy);
+      color: #fff;
+      text-align: center;
+      padding: 56px 20px 44px;
+      border-bottom: 4px solid var(--gold);
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      margin-bottom: 10px;
+    }
+    .hero p { color: #aab4c4; font-size: 1rem; max-width: 520px; margin: 0 auto; }
+
+    .container {
+      max-width: 600px;
+      margin: 52px auto;
+      padding: 0 20px 80px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 44px 40px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      border-top: 4px solid var(--gold);
+    }
+
+    .card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .card .subtitle {
+      color: #666;
+      font-size: 0.95rem;
+      margin-bottom: 28px;
+      font-weight: 300;
+    }
+
+    .field {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #ddd;
+      border-radius: 8px;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #fafafa;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    input:focus, textarea:focus {
+      border-color: var(--gold);
+      background: #fff;
+    }
+    textarea { resize: vertical; min-height: 90px; }
+
+    .consent-box {
+      background: #f0f4f8;
+      border: 1.5px solid #c8d6e5;
+      border-radius: 8px;
+      padding: 18px 18px 16px;
+      margin: 24px 0 20px;
+    }
+    .consent-box .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .consent-box input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--navy);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .consent-box .consent-text {
+      font-size: 0.88rem;
+      color: #444;
+      font-weight: 300;
+      line-height: 1.6;
+    }
+    .consent-box .consent-text strong {
+      color: var(--navy);
+      font-weight: 600;
+    }
+    .consent-box .consent-text a {
+      color: var(--navy);
+      font-weight: 600;
+    }
+    .consent-note {
+      font-size: 0.8rem;
+      color: #888;
+      margin-top: 10px;
+      font-weight: 300;
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 15px;
+      border-radius: 8px;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 0.03em;
+      transition: background 0.2s, transform 0.1s;
+    }
+    button[type="submit"]:hover { background: #1a3050; }
+    button[type="submit"]:active { transform: scale(0.99); }
+
+    .success {
+      display: none;
+      background: #eafaf1;
+      border: 1.5px solid var(--green);
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      color: var(--green);
+      font-weight: 600;
+      margin-top: 20px;
+      font-size: 1rem;
+    }
+    .error-msg {
+      color: var(--red);
+      font-size: 0.82rem;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .trust-row {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+    .trust-item {
+      text-align: center;
+      font-size: 0.82rem;
+      color: #888;
+      font-weight: 300;
+    }
+    .trust-item span {
+      display: block;
+      font-size: 1.4rem;
+      margin-bottom: 4px;
+    }
+
+    footer {
+      background: var(--navy);
+      color: #aab4c4;
+      text-align: center;
+      padding: 24px 20px;
+      font-size: 0.85rem;
+    }
+    footer a { color: var(--gold); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-text">Your<span>Home</span>Expert</div>
+</header>
+
+<div class="hero">
+  <h1>Request a Free Inspection</h1>
+  <p>Fill out the form below and our team will contact you to schedule your appointment.</p>
+</div>
+
+<div class="container">
+  <div class="card">
+    <h2>Get Started Today</h2>
+    <p class="subtitle">Dallas-Fort Worth Area &nbsp;·&nbsp; Water Damage · Fire Damage · Restoration</p>
+
+    <div class="field">
+      <label for="name">Full Name *</label>
+      <input type="text" id="name" placeholder="John Smith" required />
+      <div class="error-msg" id="name-error">Please enter your name.</div>
+    </div>
+
+    <div class="field">
+      <label for="phone">Phone Number *</label>
+      <input type="tel" id="phone" placeholder="(469) 000-0000" required />
+      <div class="error-msg" id="phone-error">Please enter a valid phone number.</div>
+    </div>
+
+    <div class="field">
+      <label for="email">Email Address (optional)</label>
+      <input type="email" id="email" placeholder="john@example.com" />
+    </div>
+
+    <div class="field">
+      <label for="address">Property Address *</label>
+      <input type="text" id="address" placeholder="123 Main St, Dallas, TX" required />
+      <div class="error-msg" id="address-error">Please enter your property address.</div>
+    </div>
+
+    <div class="field">
+      <label for="message">Describe the damage (optional)</label>
+      <textarea id="message" placeholder="E.g. Water leak in the kitchen, burst pipe in basement..."></textarea>
+    </div>
+
+    <div class="consent-box">
+      <div class="consent-row">
+        <input type="checkbox" id="sms-consent" />
+        <div class="consent-text">
+          <strong>I agree to receive SMS text messages</strong> from Your Home Expert at the phone number provided above. Messages may include appointment confirmations, inspection reminders, and service updates. Message frequency varies. Message and data rates may apply. Reply <strong>STOP</strong> to opt out at any time. Reply <strong>HELP</strong> for help.
+        </div>
+      </div>
+      <div class="consent-note">
+        By checking this box, you consent to receive SMS communications from Your Home Expert. View our <a href="privacy-policy.html">Privacy Policy</a> and <a href="terms-and-conditions.html">Terms & Conditions</a>. We will never share your information with third parties for marketing purposes.
+      </div>
+      <div class="error-msg" id="consent-error">You must agree to receive SMS messages to continue.</div>
+    </div>
+
+    <button type="submit" onclick="handleSubmit()">Request My Free Inspection</button>
+
+    <div class="success" id="success-msg">
+      ✅ Thank you! We'll contact you shortly to confirm your inspection appointment.
+    </div>
+  </div>
+
+  <div class="trust-row">
+    <div class="trust-item"><span>🏠</span>Dallas-Fort Worth</div>
+    <div class="trust-item"><span>📞</span>(469) 777-8834</div>
+    <div class="trust-item"><span>✉️</span>info@myexpertdfw.com</div>
+  </div>
+</div>
+
+<footer>
+  &copy; 2026 <a href="https://myexpertdfw.com">Your Home Expert</a> &nbsp;|&nbsp;
+  <a href="privacy-policy.html">Privacy Policy</a> &nbsp;|&nbsp;
+  <a href="terms-and-conditions.html">Terms & Conditions</a>
+</footer>
+
+<script>
+  function handleSubmit() {
+    let valid = true;
+
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const address = document.getElementById('address').value.trim();
+    const consent = document.getElementById('sms-consent').checked;
+
+    document.getElementById('name-error').style.display = 'none';
+    document.getElementById('phone-error').style.display = 'none';
+    document.getElementById('address-error').style.display = 'none';
+    document.getElementById('consent-error').style.display = 'none';
+
+    if (!name) { document.getElementById('name-error').style.display = 'block'; valid = false; }
+    if (!phone || phone.length < 7) { document.getElementById('phone-error').style.display = 'block'; valid = false; }
+    if (!address) { document.getElementById('address-error').style.display = 'block'; valid = false; }
+    if (!consent) { document.getElementById('consent-error').style.display = 'block'; valid = false; }
+
+    if (valid) {
+      document.getElementById('success-msg').style.display = 'block';
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+  }
+</script>
+
+</body>
+</html>
